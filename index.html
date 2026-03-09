@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Space Facts</title>
+
+<!-- jQuery CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+color:white;
+text-align:center;
+padding:50px;
+}
+
+.container{
+background:rgba(0,0,0,0.6);
+padding:30px;
+border-radius:10px;
+width:60%;
+margin:auto;
+}
+
+h1{
+color:#00d9ff;
+}
+
+#fact{
+font-size:20px;
+margin:20px 0;
+min-height:60px;
+}
+
+button{
+padding:12px 25px;
+font-size:16px;
+border:none;
+border-radius:5px;
+background:#00d9ff;
+color:black;
+cursor:pointer;
+}
+
+button:hover{
+background:#00aacc;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚀 Space Facts Generator</h1>
+
+<p id="fact">Click the button to discover an amazing space fact!</p>
+
+<button id="factBtn">Generate Fact</button>
+
+</div>
+
+<script>
+
+// Array of space facts
+const facts = [
+"One day on Venus is longer than one year on Venus.",
+"A neutron star can spin 600 times per second.",
+"There are more stars in the universe than grains of sand on Earth.",
+"The footprints on the Moon will stay there for millions of years.",
+"Jupiter has the shortest day of all the planets."
+];
+
+// DOM selection
+const factBtn = document.getElementById("factBtn");
+const factText = document.getElementById("fact");
+
+// Button click event using JavaScript DOM
+factBtn.addEventListener("click", function(){
+
+// Generate random fact
+let randomFact = facts[Math.floor(Math.random() * facts.length)];
+
+// Update content using DOM
+factText.innerHTML = randomFact;
+
+// Execute jQuery animation
+$("#fact").hide().fadeIn(1000);
+
+});
+
+</script>
+
+</body>
+</html>
